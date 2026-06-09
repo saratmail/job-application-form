@@ -18,7 +18,7 @@ function App() {
 
   return (
     <div style={{ maxWidth: "500px", margin: "auto" }}>
-      <h2>📄 ใบสมัครงาน</h2>
+      <h2>📄 ใบสมัครงาน-สารัตถ์</h2>
       <form onSubmit={handleSubmit}>
         <label>ชื่อ:</label>
         <input name="name" onChange={handleChange} required /><br />
