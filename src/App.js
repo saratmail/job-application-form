@@ -29,7 +29,7 @@ function App() {
         <label>ประสบการณ์:</label>
         <textarea name="experience" onChange={handleChange} /><br />
 
-        <button type="submit">ส่งใบสมัคร-สารัตถ์</button>
+        <button type="submit">ส่งใบสมัคร</button>
       </form>
     </div>
   );
