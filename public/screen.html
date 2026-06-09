@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>ASCII Full Page</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background-color: black;
+    }
+    canvas {
+      display: block;
+    }
+    /* ปุ่มเล็กสีดำมุมขวาล่าง */
+    #backBtn {
+      position: fixed;
+      bottom: 0;
+      right: 0;
+      width: 5mm;
+      height: 5mm;
+      background-color: black;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="canvas"></canvas>
+  <!-- ปุ่มย้อนกลับ -->
+  <button id="backBtn"></button>
+
+  <script>
+    const canvas = document.getElementById("canvas");
+    const ctx = canvas.getContext("2d");
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const fontSize = 18;
+    ctx.font = fontSize + "px monospace";
+    ctx.fillStyle = "white";
+
+    const numChars = 3000;
+    const chars = [];
+
+    function randomAscii() {
+      return String.fromCharCode(33 + Math.floor(Math.random() * 94));
+    }
+
+    for (let i = 0; i < numChars; i++) {
+      chars.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        char: randomAscii(),
+        speedX: (Math.random() - 0.5) * 8,
+        speedY: (Math.random() - 0.5) * 8
+      });
+    }
+
+    function draw() {
+      ctx.fillStyle = "rgba(0,0,0,0.3)";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = "white";
+      chars.forEach(c => {
+        ctx.fillText(c.char, c.x, c.y);
+        c.x += c.speedX;
+        c.y += c.speedY;
+
+        if (c.x < 0 || c.x > canvas.width || c.y < 0 || c.y > canvas.height) {
+          c.x = Math.random() * canvas.width;
+          c.y = Math.random() * canvas.height;
+          c.char = randomAscii();
+        }
+      });
+    }
+
+    setInterval(draw, 30);
+
+    // ฟังก์ชันย้อนกลับไปหน้า new1.html
+    const backBtn = document.getElementById("backBtn");
+    backBtn.addEventListener("click", () => {
+      window.location.href = "/";
+    });
+  </script>
+</body>
+</html>
